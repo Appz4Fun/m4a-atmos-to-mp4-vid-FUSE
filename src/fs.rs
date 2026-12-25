@@ -153,7 +153,14 @@ impl AtmosFs {
             File::open(path).with_context(|| format!("failed to open {}", path.display()))?;
         file.seek(SeekFrom::Start(offset))
             .with_context(|| format!("failed to seek {}", path.display()))?;
-        let mut data = Vec::new();
+        // Reserve only what this read can return, so a large request near or past
+        // the end of the file does not allocate the full requested size.
+        let remaining = file
+            .metadata()
+            .with_context(|| format!("failed to stat {}", path.display()))?
+            .len()
+            .saturating_sub(offset);
+        let mut data = Vec::with_capacity(remaining.min(u64::from(size)) as usize);
         file.take(u64::from(size))
             .read_to_end(&mut data)
             .with_context(|| format!("failed to read {}", path.display()))?;

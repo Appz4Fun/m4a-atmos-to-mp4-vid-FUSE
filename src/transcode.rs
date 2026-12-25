@@ -282,6 +282,11 @@ mod tests {
             )
         );
         assert_eq!(base.len(), 64);
+        // Cached MKVs are named after this key, so its format must not change.
+        assert_eq!(
+            base,
+            "c518da6dc389bd3829c4029706cd6564a175359ea63064192466a8a9259ed3f0"
+        );
     }
 
     #[test]

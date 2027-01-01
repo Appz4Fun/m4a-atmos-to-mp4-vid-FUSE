@@ -60,7 +60,7 @@ Report concrete regressions with the triggering input, affected path, impact and
   Flag reporting source size for MKV content, allocating an entire file for a range read,
   or treating conversion errors as successful empty reads.
 - Flag serving WebDAV before the mount is ready, losing read-only flags or broadening
-  privileges. Preserve the self-hosted CI labels, same-repository check and trusted
+  privileges. Preserve the `[self-hosted, home-linux-any]` CI labels, same-repository check and trusted
   association or author/actor/trigger checks.
 
 ## Development Workflow and Definition of Done
